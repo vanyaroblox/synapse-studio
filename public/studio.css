@@ -1,0 +1,42 @@
+.stage{position:relative;isolation:isolate;overflow:hidden;background:#030303;color:#fff;font-family:Inter,Arial,sans-serif}
+#signal{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mask-image:linear-gradient(black 92%,transparent);background:radial-gradient(ellipse at 42% 26%,#000 20%,#ef673c 21%,transparent 23%),radial-gradient(ellipse at 55% 70%,#000 23%,#615eef 24%,transparent 26%)}
+#signal.ready{background:none}
+header .pill-glass,.actions{background:rgba(24,24,27,.64);backdrop-filter:blur(20px);border:1px solid #ffffff1a}
+header a.pill-glass span:first-child{background:linear-gradient(135deg,#ffae76,#fa6446 46%,#8273ff);box-shadow:none;width:15px;height:15px;border-radius:60% 40% 55% 45%}
+.opening,.outro{position:relative;width:min(90%,1440px);margin:auto}
+.opening{height:max(690px,100svh)}
+.opening h1{position:absolute;inset:48% 0 auto;transform:translateY(-50%);font:500 min(11.7vw,18.6svh,200px)/.87 Inter,Arial,sans-serif;letter-spacing:-.057em;text-shadow:0 3px 30px #0005}
+.opening h1 span{display:block;width:fit-content;white-space:nowrap}
+.opening h1 span:nth-child(2){margin:-.06em 3% 0 auto}
+.opening h1 span:last-child{margin-left:19%}
+.sidecopy,.timing,.outro p{position:absolute;font-size:clamp(15px,1.22vw,21px);line-height:1.32;letter-spacing:-.025em;text-shadow:0 1px 9px #000}
+.sidecopy{width:20%;top:48%;left:1%}
+.timing{right:10%;top:19%;font-size:14px}
+.timing strong{display:block;font-size:clamp(32px,3.8vw,64px);letter-spacing:-.06em;line-height:1.05;font-weight:500}
+.timing:before{content:'';position:absolute;right:116%;top:60%;width:5vw;height:1px;background:linear-gradient(90deg,transparent,#fff9);transform:rotate(-25deg)}
+.actions{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);display:flex;align-items:center;padding:6px;border-radius:50px;white-space:nowrap;font-size:15px;font-weight:500}
+.actions>*{padding:15px 25px;border-radius:40px;transition:background .2s,transform .2s}
+.actions button{background:#ffb48a;color:#150d09;box-shadow:0 0 30px #ff79394a}
+.actions button:hover{background:#ffccb2;transform:translateY(-2px)}
+.actions a:hover{background:#ffffff19}
+.outro{height:42svh;min-height:290px}
+.outro p{right:2%;top:19%;width:37%;font-size:clamp(20px,2.1vw,34px)}
+.outro a{position:absolute;left:3%;bottom:25%;border-bottom:1px solid #fff6;padding-bottom:5px}
+section[id]{scroll-margin-top:70px}
+section .bento-card{background:linear-gradient(145deg,#14141c,#09090b);border-radius:20px;border-color:#ffffff12;box-shadow:none}
+section .bento-card:hover{border-color:#ffb48a66}
+@media(max-width:760px){
+ .opening{height:max(660px,100svh)}
+ .opening h1{font-size:16.7vw;top:44%;line-height:.96}
+ .opening h1 span:last-child{margin-left:8%}
+ .opening h1 span:nth-child(2){margin-right:1%}
+ .timing{top:15%;right:5%;font-size:12px}
+ .sidecopy{width:72%;top:65%;left:5%;font-size:16px}
+ .actions{bottom:8%;font-size:14px}
+ .actions>*{padding:14px 16px}
+ .outro p{width:83%;top:14%}
+ .outro a{bottom:16%}
+ header .pill-glass{padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+

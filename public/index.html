@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNAPSE STUDIO — ИИ-автоматизация, сайты и облачный хостинг</title>
+    <meta name="description" content="Создаем быстрые сайты, внедряем ИИ-агентов в продажи и берем хостинг под ключ для малого и среднего бизнеса.">
+
+    <link rel="stylesheet" href="/assets/fonts.css">
+    <link rel="stylesheet" href="/assets/ui.css">
+    <script defer src="/assets/three.min.js"></script>
+    <style>
+        /* Глубокий черный фон как на 1-м референсе */
+        html, body {
+            background-color: #030303;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Аккуратный темный скроллбар */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030303;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #22222A;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff362c;
+        }
+
+        /* Плавающая стеклянная капсула навигации */
+        .pill-glass {
+            background: rgba(16, 16, 22, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Темные Bento-карточки с мягкой подсветкой границ и угловым свечением */
+        .bento-card {
+            background: linear-gradient(160deg, rgba(20, 20, 27, 0.85) 0%, rgba(10, 10, 13, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 54, 44, 0.35);
+            box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.85), 0 0 32px -12px rgba(255, 54, 44, 0.22);
+        }
+
+        /* Специальная карточка с индиго-янтарным свечением как на 1-м референсе */
+        .glow-card-amber {
+            background: radial-gradient(120% 100% at 100% 0%, rgba(255, 54, 44, 0.16) 0%, rgba(170, 20, 20, 0.1) 45%, rgba(11, 11, 14, 0.96) 100%);
+            border: 1px solid rgba(255, 54, 44, 0.25);
+        }
+        .glow-card-indigo {
+            background: radial-gradient(120% 100% at 0% 0%, rgba(170, 20, 20, 0.22) 0%, rgba(11, 11, 14, 0.96) 75%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        /* Кнопка в стиле теплого янтарно-персикового свечения с 1-го референса */
+        .btn-amber-pill {
+            background: linear-gradient(135deg, #FFB085 0%, #ff362c 100%);
+            color: #09090B;
+            box-shadow: 0 0 28px rgba(255, 54, 44, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+        }
+        .btn-amber-pill:hover {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 0 38px rgba(255, 54, 44, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+            filter: brightness(1.05);
+        }
+        .btn-amber-pill:active {
+            transform: scale(0.98);
+        }
+
+        /* Анимация плавного появления при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Тонкая линия-указатель для плавающих метрик в Hero */
+        .metric-line {
+            background: linear-gradient(90deg, rgba(255,255,255,0.28), rgba(255,255,255,0));
+        }
+    </style>
+<link rel="stylesheet" href="studio.css"></head>
+<body class="antialiased selection:bg-amberGlow/30 selection:text-white">
+
+    <!-- 1. ПЛАВАЮЩАЯ ВЕРХНЯЯ НАВИГАЦИЯ (PILL HEADER) -->
+    <header class="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 lg:px-10 pt-4 sm:pt-5 pointer-events-none">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <!-- Слева: лаконичный логотип SYNAPSE -->
+            <a href="#" class="pointer-events-auto inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full pill-glass group">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-amberGlow to-indigoGlow shadow-[0_0_12px_#ff362c] group-hover:scale-125 transition-transform"></span>
+                <span class="font-display font-extrabold tracking-tight text-sm sm:text-base text-white">SYNAPSE</span>
+            </a>
+
+            <!-- По центру: темная стеклянная капсула меню (Desktop / Tablet) -->
+            <nav class="hidden md:flex pointer-events-auto items-center gap-1 px-2 py-1.5 rounded-full pill-glass text-xs lg:text-sm font-medium text-zinc-300">
+                <a href="#solutions" class="px-4 py-1.5 rounded-full hover:text-white hover:bg-white/[0.07] transition-colors">Услуги</a>
+                <a href="#cases" class="px-4 py-1.5 rounded-full hover:text-white hover:bg-white/[0.07] transition-colors">Кейсы</a>
+                <a href="#referral" class="px-4 py-1.5 rounded-full hover:text-white hover:bg-white/[0.07] transition-colors">Бонус</a>
+                <a href="#process" class="px-4 py-1.5 rounded-full hover:text-white hover:bg-white/[0.07] transition-colors">Этапы</a>
+            </nav>
+
+            <!-- Справа: светлая контрастная pill-кнопка + мобильное меню-бургер -->
+            <div class="pointer-events-auto flex items-center gap-2">
+                <button onclick="openProjectModal('Комплексное решение (Сайт + ИИ + Хостинг)')" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white text-black hover:bg-zinc-200 font-semibold text-xs sm:text-sm shadow-[0_0_25px_rgba(255,255,255,0.18)] transition-all active:scale-95">
+                    Обсудить проект
+                </button>
+
+                <button id="mobile-menu-btn" aria-label="Меню" class="md:hidden w-9 h-9 rounded-full pill-glass flex items-center justify-center text-zinc-200 hover:text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobile-menu" class="hidden md:hidden pointer-events-auto max-w-sm ml-auto mt-2.5 p-2 rounded-3xl pill-glass space-y-1">
+            <a href="#solutions" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-zinc-200 hover:bg-white/10 hover:text-white">Услуги</a>
+            <a href="#cases" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-zinc-200 hover:bg-white/10 hover:text-white">Кейсы</a>
+            <a href="#referral" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-zinc-200 hover:bg-white/10 hover:text-white">Бонус</a>
+            <a href="#process" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-zinc-200 hover:bg-white/10 hover:text-white">Этапы</a>
+        </div>
+    </header>
+
+
+
+<section class="stage">
+  <canvas id="signal" aria-hidden="true"></canvas>
+  <div class="opening">
+    <h1><span>Сайты</span> <span>и ИИ для</span> <span>бизнеса</span></h1>
+    <p class="sidecopy">Связываем сайт, чаты и CRM, чтобы ни одна заявка не потерялась.</p>
+    <p class="timing"><strong>7–14</strong>дней до запуска</p>
+    <div class="actions"><a href="#cases">Наши кейсы</a><button onclick="openProjectModal('Комплексное решение (Сайт + ИИ + Хостинг)')">Получить смету ↗</button></div>
+  </div>
+  <div class="outro">
+    <p>Пока вы заняты, ИИ отвечает клиентам, уточняет детали и передаёт заявку менеджеру.</p>
+    <a href="#solutions">Смотреть услуги ↓</a>
+  </div>
+</section>
+    <!-- 3. ЛОГО-БАР СТЕКА И ИНТЕГРАЦИЙ -->
+    <section class="py-10 sm:py-14 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 reveal">
+                <div class="bento-card glow-card-indigo rounded-2xl px-4 py-4 sm:py-5 flex items-center justify-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-indigo-400 shadow-[0_0_10px_#818CF8]"></span>
+                    <span class="font-display font-bold text-xs sm:text-sm text-white tracking-tight">OpenAI</span>
+                </div>
+
+                <div class="bento-card rounded-2xl px-4 py-4 sm:py-5 flex items-center justify-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-amberGlow shadow-[0_0_10px_#ff362c]"></span>
+                    <span class="font-display font-bold text-xs sm:text-sm text-white tracking-tight">n8n</span>
+                </div>
+
+                <div class="bento-card rounded-2xl px-4 py-4 sm:py-5 flex items-center justify-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-white shadow-[0_0_10px_#FFFFFF]"></span>
+                    <span class="font-display font-bold text-xs sm:text-sm text-white tracking-tight">Next.js</span>
+                </div>
+
+                <div class="bento-card rounded-2xl px-4 py-4 sm:py-5 flex items-center justify-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-orange-400 shadow-[0_0_10px_#FB923C]"></span>
+                    <span class="font-display font-bold text-xs sm:text-sm text-white tracking-tight">Cloudflare</span>
+                </div>
+
+                <div class="bento-card col-span-2 sm:col-span-1 rounded-2xl px-4 py-4 sm:py-5 flex items-center justify-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_10px_#38BDF8]"></span>
+                    <span class="font-display font-bold text-xs sm:text-sm text-white tracking-tight">Telegram API</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. BENTO-СЕТКА «ЧТО ДЕЛАЕМ» (3 КЛЮЧЕВЫХ НАПРАВЛЕНИЯ) -->
+    <section id="solutions" class="py-16 sm:py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-amberGlow">Единая система под ключ</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-2">
+                        Что делаем
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-400 max-w-md leading-relaxed">
+                    Закрываем весь цифровой контур бизнеса: от первого клика клиента на сайте до автоматической сделки в CRM и защиты серверов.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Карточка 1: ИИ-автоматизация -->
+                <div class="bento-card glow-card-amber rounded-3xl p-7 sm:p-9 flex flex-col justify-between min-h-[320px] reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full bg-amberGlow/15 border border-amberGlow/30 text-amberGlow font-mono text-xs font-semibold">
+                                01 / AI AGENTS
+                            </span>
+                            <span class="font-mono text-xs text-zinc-400">ответ за 5 сек</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white leading-snug mb-3">
+                            ИИ-автоматизация продаж и поддержки
+                        </h3>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Боты в Telegram и на сайте: консультируют по прайсу, квалифицируют лидов за 5 секунд и автоматически создают сделки в CRM.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-white/10">
+                        <button onclick="openProjectModal('ИИ-автоматизация продаж и поддержки')" class="w-full py-3 px-5 rounded-full btn-amber-pill font-bold text-xs sm:text-sm">
+                            Внедрить ИИ-агента →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Карточка 2: Разработка сайтов -->
+                <div class="bento-card glow-card-indigo rounded-3xl p-7 sm:p-9 flex flex-col justify-between min-h-[320px] reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 font-mono text-xs font-semibold">
+                                02 / WEB DEV
+                            </span>
+                            <span class="font-mono text-xs text-zinc-400">загрузка &lt; 0.8 сек</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white leading-snug mb-3">
+                            Разработка продающих сайтов
+                        </h3>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Сайты и веб-сервисы с высокой конверсией в заявку, скоростью загрузки &lt; 0.8 сек и безупречным отображением на телефоне, планшете и ПК.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-white/10">
+                        <button onclick="openProjectModal('Разработка продающего сайта')" class="w-full py-3 px-5 rounded-full bg-white/[0.07] hover:bg-white text-white hover:text-black border border-white/10 font-semibold text-xs sm:text-sm transition-all">
+                            Заказать сайт →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Карточка 3: Управляемый хостинг -->
+                <div class="bento-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between min-h-[320px] reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-semibold">
+                                03 / CLOUD 24/7
+                            </span>
+                            <span class="font-mono text-xs text-zinc-400">аптайм 99.98%</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white leading-snug mb-3">
+                            Управляемый хостинг и защита 24/7
+                        </h3>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Быстрые серверы, SSL-сертификаты, ежедневные резервные копии и фильтрация DDoS-атак — берём техническую часть под ключ без головной боли.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-white/10">
+                        <button onclick="openProjectModal('Управляемый хостинг и защита 24/7')" class="w-full py-3 px-5 rounded-full bg-white/[0.07] hover:bg-white text-white hover:text-black border border-white/10 font-semibold text-xs sm:text-sm transition-all">
+                            Подключить хостинг →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. СЕКЦИЯ РЕЗУЛЬТАТОВ / КЕЙСОВ («ЦИФРЫ ВМЕСТО ОБЕЩАНИЙ») -->
+    <section id="cases" class="py-16 sm:py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="mb-12 reveal">
+                <span class="font-mono text-xs uppercase tracking-widest text-amberGlow">Реальный эффект для МСБ</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-2">
+                    Цифры вместо обещаний
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Кейс 1: Стоматология -->
+                <article class="bento-card rounded-3xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/[0.06] text-zinc-300 font-mono text-[11px] mb-5">
+                            Стоматология / 3 клиники
+                        </span>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">
+                            ИИ-администратор в Telegram
+                        </h3>
+                        <div class="space-y-2 text-xs sm:text-sm mb-6">
+                            <p class="text-zinc-500"><span class="text-zinc-300 font-medium">До:</span> 38% ночных и вечерних обращений оставались без ответа до утра.</p>
+                            <p class="text-zinc-300"><span class="text-amberGlow font-medium">После:</span> ИИ консультирует по услугам и записывает в расписание врачей за 15 секунд.</p>
+                        </div>
+                    </div>
+                    <div class="pt-5 border-t border-white/10 flex items-baseline justify-between">
+                        <span class="text-xs text-zinc-500 font-mono">ПРИРОСТ ЗАПИСЕЙ</span>
+                        <span class="font-display text-2xl font-extrabold text-amberGlow">+42%</span>
+                    </div>
+                </article>
+
+                <!-- Кейс 2: Логистика -->
+                <article class="bento-card glow-card-indigo rounded-3xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-200 font-mono text-[11px] mb-5">
+                            Логистика / Грузоперевозки
+                        </span>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">
+                            Новый сайт + ИИ-расчет маршрутов в CRM
+                        </h3>
+                        <div class="space-y-2 text-xs sm:text-sm mb-6">
+                            <p class="text-zinc-500"><span class="text-zinc-300 font-medium">До:</span> менеджеры тратили до 40 минут на ручной расчет каждой заявки.</p>
+                            <p class="text-zinc-300"><span class="text-indigo-300 font-medium">После:</span> сайт собирает параметры груза, ИИ считает тариф и передает готовую сделку в CRM.</p>
+                        </div>
+                    </div>
+                    <div class="pt-5 border-t border-white/10 flex items-baseline justify-between">
+                        <span class="text-xs text-zinc-500 font-mono">СКОРОСТЬ СДЕЛКИ</span>
+                        <span class="font-display text-2xl font-extrabold text-white">в 3.1x быстрее</span>
+                    </div>
+                </article>
+
+                <!-- Кейс 3: E-commerce -->
+                <article class="bento-card rounded-3xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/[0.06] text-zinc-300 font-mono text-[11px] mb-5">
+                            E-commerce / Бренд одежды
+                        </span>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">
+                            Облачный кластер + ИИ-стилист в чате
+                        </h3>
+                        <div class="space-y-2 text-xs sm:text-sm mb-6">
+                            <p class="text-zinc-500"><span class="text-zinc-300 font-medium">До:</span> сайт падал во время распродаж, а поддержка не успевала подбирать размеры.</p>
+                            <p class="text-zinc-300"><span class="text-emerald-400 font-medium">После:</span> 0 минут простоя на пиках трафика и автоподбор образов по параметрам клиента.</p>
+                        </div>
+                    </div>
+                    <div class="pt-5 border-t border-white/10 flex items-baseline justify-between">
+                        <span class="text-xs text-zinc-500 font-mono">КОНВЕРСИЯ В ЗАКАЗ</span>
+                        <span class="font-display text-2xl font-extrabold text-emerald-400">+29%</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. МАРКЕТИНГОВЫЙ ОФФЕР ДЛЯ САРАФАННОГО РАДИО («ПРИШЛИ ПО РЕКОМЕНДАЦИИ?») -->
+    <section id="referral" class="py-8 sm:py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="bento-card glow-card-amber rounded-3xl p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-7 reveal">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amberGlow/20 border border-amberGlow/40 text-amberGlow font-mono text-xs font-semibold mb-4">
+                        <span>★ ДВОЙНОЙ БОНУС ПО РЕКОМЕНДАЦИИ</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                        Пришли по рекомендации?
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                        Дарим бонус и вам, и человеку, который нас посоветовал: <span class="text-white font-semibold">бесплатный ИИ-аудит процессов</span> + <span class="text-amberGlow font-semibold">скидка 15% на разработку или месяц облачного хостинга в подарок</span>.
+                    </p>
+                </div>
+
+                <button onclick="openProjectModal('Комплексное решение (Сайт + ИИ + Хостинг)', true)" class="w-full sm:w-auto shrink-0 px-8 py-4 rounded-full btn-amber-pill font-bold text-sm sm:text-base text-center">
+                    Активировать бонус
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. КАК ЗАПУСКАЕМ ЗА 7–14 ДНЕЙ (3 ШАГА) -->
+    <section id="process" class="py-16 sm:py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="mb-12 reveal">
+                <span class="font-mono text-xs uppercase tracking-widest text-indigo-400">Прозрачный процесс</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-2">
+                    Как запускаем за 7–14 дней
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                <div class="bento-card rounded-3xl p-7 sm:p-8 reveal">
+                    <div class="font-mono text-xs text-amberGlow font-bold mb-3">01 / ДЕНЬ 1–2</div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Аудит и прототип</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Разбираем воронку продаж за 20 минут, собираем интерактивный прототип сайта и сценарий ИИ-агента, фиксируем точную смету.
+                    </p>
+                </div>
+
+                <div class="bento-card rounded-3xl p-7 sm:p-8 reveal">
+                    <div class="font-mono text-xs text-amberGlow font-bold mb-3">02 / ДЕНЬ 3–10</div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Сборка и интеграция</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Разрабатываем адаптивный сайт, обучаем ИИ-ассистента на вашей базе знаний и связываем с CRM и Telegram.
+                    </p>
+                </div>
+
+                <div class="bento-card rounded-3xl p-7 sm:p-8 reveal">
+                    <div class="font-mono text-xs text-amberGlow font-bold mb-3">03 / ДЕНЬ 11–14</div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Запуск и поддержка</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Разворачиваем проект на защищенном облачном хостинге с SSL и бэкапами, тестируем под нагрузкой и берем на сопровождение 24/7.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. ФИНАЛЬНЫЙ CTA-БЛОК И МИНИМАЛИСТИЧНЫЙ ФУТЕР -->
+    <section class="pt-8 pb-20 sm:pt-12 sm:pb-28 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="bento-card rounded-[32px] p-8 sm:p-14 lg:p-16 text-center relative overflow-hidden reveal">
+                <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[480px] h-[260px] rounded-full bg-gradient-to-r from-indigo-600/25 via-amberGlow/25 to-transparent blur-[90px] pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-3xl mx-auto">
+                    <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.08] mb-5">
+                        Получите разбор и смету за 24 часа
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-9">
+                        Без навязчивых звонков: покажем конкретные точки роста для вашего бизнеса и рассчитаем сроки запуска.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                        <button onclick="openProjectModal('Комплексное решение (Сайт + ИИ + Хостинг)')" class="w-full sm:w-auto px-8 py-4 rounded-full btn-amber-pill font-bold text-sm sm:text-base">
+                            Обсудить проект
+                        </button>
+
+                        <button onclick="openProjectModal('ИИ-автоматизация продаж и поддержки')" class="w-full sm:w-auto px-6 py-4 rounded-full pill-glass hover:bg-white/10 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+                            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                            <span>Написать в Telegram</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- МИНИМАЛИСТИЧНЫЙ ФУТЕР -->
+    <footer class="border-t border-white/[0.07] py-10 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-amberGlow"></span>
+                <span class="font-display font-bold text-zinc-200 tracking-tight">SYNAPSE STUDIO</span>
+                <span>— Сайты, ИИ-автоматизация и облако для бизнеса</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#solutions" class="hover:text-zinc-300 transition-colors">Услуги</a>
+                <a href="#cases" class="hover:text-zinc-300 transition-colors">Кейсы</a>
+                <a href="#referral" class="hover:text-zinc-300 transition-colors">Бонус</a>
+                <span>© 2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО ЗАЯВКИ («ПОЛУЧИТЬ РАЗБОР И СМЕТУ ЗА 24 ЧАСА») -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="relative w-full max-w-md rounded-3xl bg-[#0D0D12] border border-white/15 p-6 sm:p-8 shadow-2xl">
+            <button onclick="closeProjectModal()" aria-label="Закрыть" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/15 text-zinc-400 hover:text-white flex items-center justify-center transition-colors">
+                ✕
+            </button>
+
+            <!-- Форма -->
+            <div id="modal-form-view">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-amberGlow">Бесплатный разбор</span>
+                <h3 class="font-display text-2xl font-extrabold text-white mt-1 mb-2">Получить разбор и смету за 24 часа</h3>
+                <p class="text-xs sm:text-sm text-zinc-400 mb-5">
+                    Выберите задачу и оставьте контакт — свяжемся в течение 15 минут.
+                </p>
+
+                <!-- Быстрые чипы выбора услуги -->
+                <div class="mb-4">
+                    <span class="block text-xs font-medium text-zinc-300 mb-2">Что интересует</span>
+                    <div id="service-chips" class="flex flex-wrap gap-2">
+                        <button type="button" data-service="Комплексное решение (Сайт + ИИ + Хостинг)" class="service-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-amberGlow text-black transition-all">
+                            Всё под ключ (3 в 1)
+                        </button>
+                        <button type="button" data-service="ИИ-автоматизация продаж и поддержки" class="service-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.06] text-zinc-300 border border-white/10 hover:border-white/25 transition-all">
+                            ИИ-агент
+                        </button>
+                        <button type="button" data-service="Разработка продающего сайта" class="service-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.06] text-zinc-300 border border-white/10 hover:border-white/25 transition-all">
+                            Сайт
+                        </button>
+                        <button type="button" data-service="Управляемый хостинг и защита 24/7" class="service-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.06] text-zinc-300 border border-white/10 hover:border-white/25 transition-all">
+                            Хостинг 24/7
+                        </button>
+                    </div>
+                </div>
+
+                <form id="lead-form" class="space-y-3.5" novalidate>
+                    <input type="hidden" id="lead-direction" value="Комплексное решение (Сайт + ИИ + Хостинг)">
+
+                    <div>
+                        <label for="lead-name" class="block text-xs font-medium text-zinc-300 mb-1.5">Ваше имя *</label>
+                        <input type="text" id="lead-name" required placeholder="Александр" class="w-full px-4 py-3 rounded-2xl bg-white/[0.05] border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amberGlow transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="lead-contact" class="block text-xs font-medium text-zinc-300 mb-1.5">Телефон или Telegram *</label>
+                        <input type="text" id="lead-contact" required placeholder="@username или +7 (999) 000-00-00" class="w-full px-4 py-3 rounded-2xl bg-white/[0.05] border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amberGlow transition-colors">
+                    </div>
+
+                    <!-- Чекбокс реферальной программы -->
+                    <label class="flex items-start gap-3 p-3 rounded-2xl bg-amberGlow/[0.07] border border-amberGlow/25 cursor-pointer select-none">
+                        <input type="checkbox" id="lead-referral" class="mt-0.5 w-4 h-4 rounded accent-[#ff362c]">
+                        <span class="text-xs text-zinc-300 leading-snug">
+                            <strong class="text-amberGlow font-semibold">Меня порекомендовали / хочу рекомендовать</strong> — активировать скидку 15% или месяц хостинга в подарок
+                        </span>
+                    </label>
+
+                    <div id="lead-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 px-3.5 py-2.5 rounded-xl">
+                        Пожалуйста, укажите ваше имя и телефон или Telegram.
+                    </div>
+
+                    <button type="submit" id="lead-submit-btn" class="w-full py-3.5 px-6 rounded-full btn-amber-pill font-bold text-sm mt-1">
+                        Получить разбор и смету
+                    </button>
+                </form>
+            </div>
+
+            <!-- Экран подтверждения -->
+            <div id="modal-success-view" class="hidden text-center py-6 space-y-4">
+                <div class="w-14 h-14 rounded-full bg-amberGlow/20 border border-amberGlow/40 text-amberGlow flex items-center justify-center mx-auto text-2xl font-bold">
+                    ✓
+                </div>
+                <h3 class="font-display text-2xl font-extrabold text-white">Заявка принята!</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Спасибо, <span id="confirmed-name" class="text-white font-semibold"></span>! Мы уже взяли в работу запрос по направлению <span id="confirmed-dir" class="text-amberGlow font-semibold"></span><span id="confirmed-ref" class="hidden text-emerald-400 font-semibold"> (бонус по рекомендации активирован)</span>. В чате нажмите «Запустить», чтобы ответить на вопросы Софии.
+                </p>
+                <button id="open-sofia" type="button" class="mt-2 px-7 py-3 rounded-full bg-white text-black font-semibold text-xs sm:text-sm hover:bg-zinc-200 transition-colors">
+                    Продолжить в Telegram
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: STUDIO-GRADE RAYMARCHED GLSL LIQUID GLASS + MODAL + REVEAL -->
+<script>
+        // ==========================================
+        // 1. МОБИЛЬНОЕ МЕНЮ И АНИМАЦИЯ ПОЯВЛЕНИЯ
+        // ==========================================
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ==========================================
+        // 2. МОДАЛЬНОЕ ОКНО ЗАЯВКИ И ЧИПЫ УСЛУГ
+        // ==========================================
+        const modal = document.getElementById('project-modal');
+        const directionInput = document.getElementById('lead-direction');
+        const referralCheckbox = document.getElementById('lead-referral');
+        const formView = document.getElementById('modal-form-view');
+        const successView = document.getElementById('modal-success-view');
+        const serviceChips = document.querySelectorAll('.service-chip');
+
+        function selectServiceChip(serviceName) {
+            directionInput.value = serviceName;
+            serviceChips.forEach(chip => {
+                const isSelected = chip.dataset.service === serviceName;
+                if (isSelected) {
+                    chip.className = 'service-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-amberGlow text-black transition-all';
+                } else {
+                    chip.className = 'service-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.06] text-zinc-300 border border-white/10 hover:border-white/25 transition-all';
+                }
+            });
+        }
+
+        serviceChips.forEach(chip => {
+            chip.addEventListener('click', () => selectServiceChip(chip.dataset.service));
+        });
+
+        function openProjectModal(preset = 'Комплексное решение (Сайт + ИИ + Хостинг)', isReferral = false) {
+            selectServiceChip(preset);
+            referralCheckbox.checked = Boolean(isReferral);
+
+            formView.classList.remove('hidden');
+            successView.classList.add('hidden');
+            document.getElementById('lead-error').classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProjectModal();
+        });
+
+        let pendingLead;
+        document.getElementById('lead-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('lead-name').value.trim();
+            const contact = document.getElementById('lead-contact').value.trim();
+            const errorEl = document.getElementById('lead-error');
+            const submitBtn = document.getElementById('lead-submit-btn');
+
+            if (!name || !contact) {
+                errorEl.textContent = 'Пожалуйста, укажите ваше имя и телефон или Telegram.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            const originalBtnText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправляем заявку...';
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            const selectedService = directionInput.value;
+            const isReferral = referralCheckbox.checked;
+            const key = JSON.stringify([name,contact,selectedService,isReferral]);
+            if (pendingLead?.key !== key) pendingLead = {key, requestId:crypto.randomUUID()};
+
+            try {
+                const response = await fetch('/api/lead', {
+                    method:'POST', headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify({name, contact, selectedService, isReferral, requestId:pendingLead.requestId})
+                });
+
+                const result = await response.json();
+                if (response.status === 400) {
+                    errorEl.textContent = 'Проверьте имя и контакт. Укажите телефон с кодом страны или Telegram в формате @username.';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                if (!response.ok || !result.ok || !/^https:\/\/t\.me\/SynapseSofiaBot\?start=[a-f0-9]{64}$/i.test(result.url)) {
+                    throw new Error(result.description || 'Ошибка Telegram API');
+                }
+
+                pendingLead = null;
+                document.getElementById('open-sofia').onclick = () => window.open(result.url, '_blank', 'noopener,noreferrer');
+                document.getElementById('confirmed-name').textContent = name;
+                document.getElementById('confirmed-dir').textContent = `«${selectedService}»`;
+
+                const refBadge = document.getElementById('confirmed-ref');
+                if (isReferral) {
+                    refBadge.classList.remove('hidden');
+                } else {
+                    refBadge.classList.add('hidden');
+                }
+
+                formView.classList.add('hidden');
+                successView.classList.remove('hidden');
+                e.target.reset();
+                selectServiceChip('Комплексное решение (Сайт + ИИ + Хостинг)');
+            } catch (err) {
+                console.error('Telegram send error:', err);
+                errorEl.textContent = 'Не удалось отправить заявку. Проверьте интернет или напишите нам напрямую в Telegram.';
+                errorEl.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+            }
+        });
+
+</script>
+<script defer src="signal.js"></script>
+</body></html>
